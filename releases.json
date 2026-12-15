@@ -1,6 +1,6 @@
 {
   "description": "C4 suite release manifest \u2014 maps suite versions to component versions",
-  "latest": "1.0.26",
+  "latest": "1.0.27",
   "releases": {
     "1.0.18": {
       "date": "2026-10-03",
@@ -1191,6 +1191,91 @@
         }
       },
       "notes": "Patch. c4: `c4 patch` no longer pairs one file's name with another file's bytes on a case-insensitive volume: names the destination folds together are measured by identity in a probe folder, a case-only rename keeps the entry, and a dry run reports collision candidates unmeasured; `c4 patch` no longer empties a directory the target lists only as one line; a name or link target ending in a backslash reads back as itself; a damaged size or mode field is an error naming the line, never a different value (shared damaged-line vector); the scanner's lifecycle races are fixed and CI runs the race detector. c4py and c4ts: the decoder reads link targets, alignment padding and two-byte escapes as core does and refuses a damaged size or mode, passing the link-target, backslash-name and damaged-line vectors; c4py's scan records a directory's own mtime, so its scan C4 IDs match the Go CLI's; c4ts compares every field when it makes a patch, so a time- or mode-only change is written. c4-swift: a c4-prefixed link target under a null mode is a target, not a hard link; a C4 ID field that does not parse, a damaged mode and a damaged size are errors naming the line; pretty padding never joins a name or target; non-ASCII names read, and every name is keyed by its UTF-8 bytes, so NFC and NFD forms are two names. c4-swift now has a release line, and its v1.0.26 tag is on it. libc4: one entry-line parser applying the same decoder rules, refusing every padded line by name, applying SafeName once, and giving the empty description its C4 ID. c4sh, c4git and c4-containers ship version-lockstep. The farm tools stay at c4-operator v0.2.2."
+    },
+    "1.0.27": {
+      "date": "2026-12-15",
+      "components": {
+        "c4": {
+          "version": "1.0.27",
+          "repo": "Avalanche-io/c4",
+          "lang": "go",
+          "build": "cmd/c4"
+        },
+        "c4sh": {
+          "version": "1.0.27",
+          "repo": "Avalanche-io/c4sh",
+          "lang": "go",
+          "build": "."
+        },
+        "c4git": {
+          "version": "1.0.27",
+          "repo": "Avalanche-io/c4git",
+          "lang": "go",
+          "build": "cmd/c4git"
+        },
+        "c4py": {
+          "version": "1.0.27",
+          "repo": "Avalanche-io/c4py",
+          "lang": "python",
+          "publish": "pypi"
+        },
+        "c4ts": {
+          "version": "1.0.27",
+          "repo": "Avalanche-io/c4ts",
+          "lang": "typescript",
+          "publish": "npm"
+        },
+        "c4-swift": {
+          "version": "1.0.27",
+          "repo": "Avalanche-io/c4-swift",
+          "lang": "swift",
+          "publish": "spm"
+        },
+        "libc4": {
+          "version": "1.0.27",
+          "repo": "Avalanche-io/libc4",
+          "lang": "c",
+          "publish": "source"
+        },
+        "c4-containers": {
+          "version": "1.0.27",
+          "repo": "Avalanche-io/c4-containers",
+          "lang": "docker",
+          "publish": "ghcr"
+        },
+        "c4-farm": {
+          "version": "0.2.2",
+          "repo": "Avalanche-io/c4-operator",
+          "lang": "go",
+          "build": "cmd/c4-farm",
+          "test": "./cmd/c4-farm/... ./internal/farmcli/...",
+          "note": "the farm CLI; c4 farm ... runs it. Pinned to the c4-operator tag the suite was tested with; c4-operator pins c4 in its go.mod the other way. Taken from the c4-operator GitHub release (goreleaser archive, with the tool locks the release workflow embeds), not rebuilt from source",
+          "asset": "c4-farm_{version}_{os}_{arch}"
+        },
+        "c4-agent": {
+          "version": "0.2.2",
+          "repo": "Avalanche-io/c4-operator",
+          "lang": "go",
+          "build": "cmd/c4-agent",
+          "goos": [
+            "darwin",
+            "linux"
+          ],
+          "test": "./cmd/c4-agent/...",
+          "note": "the host runner; macOS and Linux only. Taken from the c4-operator GitHub release (goreleaser archive, with the tool locks the release workflow embeds), not rebuilt from source",
+          "asset": "c4-agent_{version}_{os}_{arch}"
+        },
+        "c4-unit": {
+          "version": "0.2.2",
+          "repo": "Avalanche-io/c4-operator",
+          "lang": "go",
+          "build": "cmd/c4-unit",
+          "asset": "c4-unit_{version}_{os}_{arch}",
+          "test": "./cmd/c4-unit/...",
+          "note": "the unit runner c4-agent runs its units with; in the archives beside c4-agent (the c4-agent formula carries it on Homebrew)"
+        }
+      },
+      "notes": "Patch. This release fixes ways the 1.0.26 tools could lose or misdescribe data; check what you made with them (the c4 CHANGELOG's \u26a0 entries say what to look for). c4: `c4 patch` no longer loses content when names change places (a renumbered sequence, a swap, a rotation), with a store in use, stores and reads back every file it removes before changing anything, resolves a patch's base from the store or refuses with nothing changed, builds a folder carried by reference from its listing, replaces a file with a folder of its name and the reverse, refuses an unreadable source file, prints a changeset only for a run that reached its target, and stores nothing in a dry run. `c4 id -S` folds frames only among the files of one folder: through 1.0.26 a scan of several shot folders could list one shot's frames under another's range or leave a folder empty, so the C4 IDs of such scans change. `c4 intersect`, `c4 merge` and the library filters write the c4m of the filesystem they describe, every changed folder with a derived size and C4 ID and the operation's time; a merge reports a file against a folder of one name, and two unreadable files that differ, as conflicts. `c4 id FILE.c4m` corrects a stale folder line and says so. A folder's time is never taken from its contents. A store that can't be read is reported as unreadable, never as missing content; a configured store that can't be opened stops the command; a failed write barrier or a failed output write is an error. An ordinary `c4 id` costs what it did and `c4 patch` plans faster; `c4 merge`, `c4 intersect`, the normaliser and `c4 id -S` take longer on very large trees, since they now derive every folder they change. c4py and c4ts: reconcile refuses a based description, missing content and a folder carried by reference before changing anything, where earlier versions deleted files; the filters keep every folder above a kept entry; merge follows the Go tools' rules; a null folder time is never filled from its contents, so C4 IDs match the Go tools'; c4py's patch writer names a removed folder alone. libc4: the same filter, merge and folder-time rules; the unimplemented c4m.h C API is removed. c4-swift: the same filter, merge and folder-time rules; frames fold only within one folder, a symbolic link never folds, and `subtract` no longer moves files to another folder. c4sh builds on c4 1.0.27: `cp X.c4m: DIR/` refuses to replace a file with a folder or the reverse, reads content the destination already holds, and copies links; `mv` and `rm -rf` inside a c4m do what they name. c4git and c4-containers ship version-lockstep. The farm tools stay at c4-operator v0.2.2."
     },
     "1.1.0": {
       "date": null,
