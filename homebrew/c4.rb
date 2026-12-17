@@ -1,26 +1,26 @@
 class C4 < Formula
   desc "C4 universal content identification: the CLI tools (SMPTE ST 2114) and the farm tools"
   homepage "https://cccc.io"
-  version "1.0.27"
+  version "1.0.28"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Avalanche-io/c4toolkit/releases/download/v1.0.27/c4-suite_v1.0.27_darwin_arm64.tar.gz"
-      sha256 "a7a7dfde4a950fa56263b36ff1620f653ff4953089f10a50f52ec38e9a5c5e8a"
+      url "https://github.com/Avalanche-io/c4toolkit/releases/download/v1.0.28/c4-suite_v1.0.28_darwin_arm64.tar.gz"
+      sha256 "d874b64225ab4b129e00b4fd3e0252023b1f92f6a6680acf3ba7e634b0876e05"
     else
-      url "https://github.com/Avalanche-io/c4toolkit/releases/download/v1.0.27/c4-suite_v1.0.27_darwin_amd64.tar.gz"
-      sha256 "40fc133c79ebe147069dd5e9a87d9721d0f00e581f720d6d41aa8a23cccc1a56"
+      url "https://github.com/Avalanche-io/c4toolkit/releases/download/v1.0.28/c4-suite_v1.0.28_darwin_amd64.tar.gz"
+      sha256 "b89bc508b21c50fc1f78baa2170e1d846a4ccc81f003cddba688c3876d3ae2db"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Avalanche-io/c4toolkit/releases/download/v1.0.27/c4-suite_v1.0.27_linux_arm64.tar.gz"
-      sha256 "a60c6752bb60815c5c88a4fbc08b352ef9ebd279233c1456851ca959133a0985"
+      url "https://github.com/Avalanche-io/c4toolkit/releases/download/v1.0.28/c4-suite_v1.0.28_linux_arm64.tar.gz"
+      sha256 "8a977a0798197077dff35e02196477908c25c752d564ce1e5692c9c3365f773e"
     else
-      url "https://github.com/Avalanche-io/c4toolkit/releases/download/v1.0.27/c4-suite_v1.0.27_linux_amd64.tar.gz"
-      sha256 "a103acb09bc83afc1da57542ac5fd45e8598c08c76aa4707d4ace1057caa63c0"
+      url "https://github.com/Avalanche-io/c4toolkit/releases/download/v1.0.28/c4-suite_v1.0.28_linux_amd64.tar.gz"
+      sha256 "e0756bd213cd5a4d44ecdcd4085b0b34a877b79985883f2b95c7b5edcf1a1491"
     end
   end
 
